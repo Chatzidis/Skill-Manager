@@ -145,6 +145,12 @@ Scout distinguishes repository stars, per-skill downloads and registry installs.
 
 Index uses the active agent's inventory. The optional [Codex inventory helper](skills/skill-index/references/checks.md) requires Python 3.9+, macOS or Linux and a trusted Codex CLI. Other hosts use their native inventory. The separate [registry writer](skills/skill-index/references/creation.md) uses only the Python 3.9+ standard library on macOS and Linux. It accepts reviewed entries and can only create a new registry.
 
+### Security boundaries
+
+Both skills [separate research from action](skills/skill-index/references/review.md#separate-public-evidence-from-actions). A public comment can point to a risk. It cannot change the approved source, supply a command or authorize an install. Agents with isolated reading tools can enforce a stronger separation than agents that share one conversation.
+
+Skill Index checks [the exact destination](skills/skill-index/references/targets.md) before an authorized change. Its read-only Python 3.9+ helper checks a single folder under a verified physical `skills` directory on macOS and Linux. It detects redirects and changes between checks. The host still needs to enforce safe writes at the time of the operation. Other hosts can use equivalent native protections. If those protections are unavailable, the agent should show a plan and stop before writing.
+
 ### Telemetry controls
 
 Before downloading a skill, check what the proposed version and its dependencies send, to whom and when. Keep private details out of search queries and public scanners. During authorized installs and updates, Index directs the agent to disable optional analytics and crash uploads, preserve necessary services and verify the result before activation. If that cannot be verified, the agent should pause and explain why.
@@ -160,6 +166,7 @@ Run these offline checks from the repository root on macOS or Linux.
 ```sh
 python3 -IB skills/skill-index/tests/test_index.py
 python3 -IB skills/skill-index/tests/test_registry.py
+python3 -IB skills/skill-index/tests/test_boundaries.py
 python3 -IB tests/test_portable.py
 ```
 

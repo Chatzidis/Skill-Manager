@@ -1,5 +1,25 @@
 # Release notes
 
+## v1.5.1
+
+This update hardens both skills while keeping skill discovery, approval choices, registry setup and manual instructions available.
+
+### Public reviews
+
+Skill Scout and Skill Index separate public research from local decisions. They treat community comments as untrusted evidence, check suspicious claims against independent sources and pass along verified facts and unresolved concerns. A page cannot grant approval or redirect an install.
+
+### Local changes
+
+Skill Index includes a read-only Python checker for one skill folder on macOS and Linux. It checks paths, ownership, permissions and file types. A second check detects changes since review. Installation and removal still require authorization, a backup and safe operations from the host. The checker cannot lock a directory or enforce another tool’s actions.
+
+Registry creation rejects duplicate fields, embedded link markup and unsafe templates. Inventory checks stop if the registry changes during reading. Skill Scout checks for redirected paths before saving an explicitly requested mode change.
+
+### Updating
+
+Back up any customizations. Update the complete folders you use, including their references and scripts. Start a new session and check that your agent discovers them. Existing registries and manual instruction blocks remain compatible.
+
+The two skills retain their telemetry opt-out instructions. External audit results are independent and may reflect earlier revisions.
+
 ## v1.5.0
 
 Skill Manager pairs **Skill Scout** for comparing skills with **Skill Index** for managing them. You can install either one separately.
