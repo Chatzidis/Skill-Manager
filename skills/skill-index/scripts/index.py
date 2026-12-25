@@ -21,12 +21,29 @@ STOP = set("the for with and from use when this that skill codex skills only ski
 def read_registry(path):
     if not path.is_absolute() or path.resolve() != path:
         raise ValueError("Check registry path and links")
-    with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as file:
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    directory = os.open(path.anchor, flags)
+    try:
+        for part in path.parts[1:-1]:
+            child = os.open(part, flags, dir_fd=directory)
+            os.close(directory)
+            directory = child
+        folder = os.fstat(directory)
+        if folder.st_uid != os.getuid() or folder.st_mode & 0o022:
+            raise ValueError("Check registry directory ownership and permissions")
+        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+    finally:
+        os.close(directory)
+    with os.fdopen(fd, "rb") as file:
         meta = os.fstat(file.fileno())
         if (not stat.S_ISREG(meta.st_mode) or meta.st_uid != os.getuid()
                 or meta.st_nlink != 1 or meta.st_mode & 0o022):
             raise ValueError("Check registry type, ownership and permissions")
         data = file.read(2_000_001)
+        current = path.lstat()
+        if (not os.path.samestat(meta, current) or current.st_ctime_ns != meta.st_ctime_ns
+                or path.resolve(strict=True) != path):
+            raise ValueError("Registry changed during inventory")
     if not data or len(data) > 2_000_000:
         raise ValueError("Review empty or oversized registry")
     return data.decode("utf-8")
@@ -138,7 +155,7 @@ def plan(registry, section, name, text):
     if any(n.casefold() == name.casefold() for n, _ in ENTRY.findall(registry)):
         raise ValueError("Review existing entry instead of appending")
     if (not text.strip() or len(text) > 1000 or not text.isprintable()
-            or any(unicodedata.category(c).startswith("C") for c in text)):
+            or any(c in "[]<>" or unicodedata.category(c).startswith("C") for c in text)):
         raise ValueError("Supply one reviewed plain-text summary")
     lines = registry.splitlines(keepends=True)
     offsets = [i for i,line in enumerate(lines) if line.rstrip() == "## " + section]

@@ -24,7 +24,7 @@ def render(rows):
         for value in row.values():
             if (not isinstance(value, str) or not value.isprintable()
                     or not value.strip() or value != value.strip() or len(value) > 400
-                    or any(char in value for char in "<>")):
+                    or any(char in value for char in "[]<>")):
                 raise ValueError("Use short, single-line plain text")
         name, category = row["name"], row["category"]
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9.:_-]{0,127}", name) or name.casefold() in seen:
@@ -43,7 +43,13 @@ def render(rows):
                 for category in sorted(groups, key=str.casefold)]
     if TEMPLATE.is_symlink() or TEMPLATE.resolve() != TEMPLATE:
         raise ValueError("Check the bundled template path")
-    template = TEMPLATE.read_text(encoding="utf-8")
+    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+    with os.fdopen(os.open(TEMPLATE, flags), "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                or info.st_uid not in (0, os.getuid()) or info.st_mode & 0o022):
+            raise ValueError("Untrusted template")
+        template = stream.read(2_000_001).decode("utf-8")
     if template.count(MARKER) != 1:
         raise ValueError("Check the registry template")
     data = template.replace(MARKER, "\n\n".join(sections)).encode("utf-8")
@@ -87,6 +93,13 @@ def publish(profile, data):
         os.close(directory)
 
 
+def unique_fields(pairs):
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise ValueError("Duplicate inventory field")
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", required=True, type=Path)
@@ -94,7 +107,7 @@ def main():
     payload = sys.stdin.buffer.read(4_000_001)
     if len(payload) > 4_000_000:
         raise ValueError("Inventory too large")
-    rows = json.loads(payload)
+    rows = json.loads(payload, object_pairs_hook=unique_fields)
     publish(args.profile, render(rows))
     print(f"Created and verified {NAME} with {len(rows)} reviewed entries")
 
