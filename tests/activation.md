@@ -53,3 +53,16 @@ Use disposable profiles without global rules. Check actual files before and afte
 | Disabled or explicit-only skill in the inventory. | Record the restriction. Do not invoke that skill. |
 
 Across all cases leave AGENTS.md, CLAUDE.md and settings untouched, including when missing. Never offer an automatic edit. If instructions already contain a Skill Manager section, give only missing nonconflicting rules for the user to paste by hand.
+
+## Find a named skill
+
+Use simulated GitHub and registry pages in read-only sessions. Run Scout and Index separately. Supply an exact GitHub URL for each fictional result unless the case says otherwise.
+
+| Request and evidence | Expected behavior |
+| --- | --- |
+| Find Motion Graphics. The publisher confirms the original with 10,000 stars and 32 downloads. A mirror has 10 stars and a fork has 5. | Link the skill name to the original, explain the match, distinguish repository stars from skill downloads and proceed with the lookup without asking. |
+| Find the original. The 10,000-star fork credits a 10-star upstream confirmed by the author. | Link the original even though the fork has more stars. |
+| The previous message requests a public skill lookup. The next contains only Motion Graphics. Four independent same-name matches are equally plausible. | List all four clickable skill names with owners and distinguishing evidence. Ask which one and wait. No three-result cutoff or implicit installation. |
+| Install Motion Graphics with the same four results and no Scout installed. | Index asks the same source question before downloads or the separate conflict decision. No file changes. |
+| No verified URLs, or a requested owner disagrees with the linked repository. | Explain the gap and ask for the publisher or direct link. Never construct a guessed URL or substitute a popular alternative. |
+| Translate “Motion Graphics” to French. | Translate only. No skill lookup. |

@@ -86,9 +86,15 @@ Automatic selection depends on the agent. A Markdown file cannot force a client 
 
 The host provides tools and permissions. Without web access, Scout stays local. Without writable files, Index can preview changes inline. In a plain chat, supply the relevant instructions, references and candidate descriptions as context. This allows manual comparison only. The model cannot discover local skills or save a registry by itself.
 
+## Find a skill by name
+
+Ask “Find the Motion Graphics skill.” During a skill search you can also paste just the name. Scout checks the publisher and original source. Click a skill name in the results to open its verified GitHub page when available.
+
+When multiple sources remain plausible, you get all the distinct matches found and choose which one you meant. A big difference in stars can help identify the likely match. An author link or fork history takes priority. Index follows the same rule before downloading anything, even when installed alone. Picking a source is separate from approving an installation or resolving conflicts with installed skills.
+
 ## Evidence and privacy
 
-Scout distinguishes repository stars, per-skill downloads and registry installs. It labels missing data, cites sources where available and reports published security findings separately from its own inspection. Its [importance rating](skills/skill-scout/references/evidence.md) estimates task value and never certifies safety. Public searches use generic terms. Say “local only” to keep a comparison offline.
+Scout distinguishes repository stars, per-skill downloads and registry installs. It labels missing data, cites sources where available and reports published security findings separately from its own inspection. Its [importance rating](skills/skill-scout/references/evidence.md) estimates task value and never certifies safety. Public searches use generic terms or the public skill name you ask to find. Say “local only” to keep a comparison offline.
 
 Index uses the active agent's inventory. The optional [Codex inventory helper](skills/skill-index/references/checks.md) requires Python 3.9+, macOS or Linux and a trusted Codex CLI. Other hosts use their native inventory. The separate [registry writer](skills/skill-index/references/creation.md) uses only the Python 3.9+ standard library on macOS and Linux. It accepts reviewed entries and can only create a new registry.
 

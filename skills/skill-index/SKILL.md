@@ -2,7 +2,7 @@
 name: skill-index
 description: "Manage the active agent's skills and SKILL-REGISTRY.md. Select for first-time Skill Manager or Skill Index setup, skill inventory, discovery problems, missing entries, trigger conflicts, overlap checks, security review of a skill, and creating, installing, importing, updating, replacing or removing skills. Skip ordinary project work, simple skill use, mentions, translation and general package management."
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Skill Index
@@ -20,6 +20,10 @@ Read [the lifecycle policy](references/lifecycle.md) in full before any skill ch
 3. Compare against the confirmed local registry if present. A missing entry may reflect a plugin, context, feature or client difference. Reconcile evidence from the desktop, trusted user directories and project roots. Do not infer removals from absence in one or several scans. Respect read-only requests, partial results and uncertain status.
 
 ## Before downloading a candidate
+
+Resolve the intended source before downloading, staging, or asking about installed conflicts, even without Scout. For a public skill provided by name, search GitHub and skills.sh using only the public name, spelling variants and any specified public owner where permitted. Never disclose private context. Check publisher links, actual SKILL.md, owner, folder, purpose and fork history. Respect a specified source. A large star gap can reinforce a clear match but cannot establish legitimacy alone. Explain a clear match and continue the authorized checks.
+
+If ambiguous, stop and ask which source the user means. Show every plausible distinct GitHub match found, even beyond three. In all results make the skill name itself a clickable Markdown link to the verified GitHub skill directory or repository, followed by owner/repository and what distinguishes it. Show repository stars and per-skill downloads with sources, keeping installs separate. Mark missing data unavailable and never guess a link. If no match can be verified or the supplied details conflict, request the link or publisher. Wait for a decision before proceeding. Selection alone grants no permission to install or replace anything.
 
 Research provenance and read the public listing or supplied description first. Compare the candidate with the installed set before downloading a package. For a local draft, use its intended capability. If information is insufficient, disclose that and review authorized material outside discovery first. Recheck after inspecting files and before promotion. Identify real duplicates even under different names.
 
