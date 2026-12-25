@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Skill Manager",
+      "description": "Compare skills with Skill Scout, then use Skill Index to review conflicts, manage installs and keep a personal registry.",
+      "skills": [
+        "skill-scout",
+        "skill-index"
+      ]
+    }
+  ]
+}

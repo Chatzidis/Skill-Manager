@@ -1,5 +1,7 @@
 # Skill Manager
 
+[![skills.sh installs](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fwww.skills.sh%2Fb%2Fchatzidis%2Fskill-manager&query=concat%28substring-after%28%2F%2A%2F%40aria-label%2C%27Skills%3A%20%27%29%2Csubstring%28%27pending%27%2C1%2C7%2Anot%28starts-with%28%2F%2A%2F%40aria-label%2C%27Skills%3A%20%27%29%29%29%29&label=skills.sh%20installs&color=0969da)](#install)
+
 Find AI agent skills, check what they can access and see whether you already have something similar. You choose the source and approve each download.
 
 [Install](#install) · [First-time setup](#first-time-setup) · [Example report](#example-report) · [Release notes](CHANGELOG.md)
@@ -10,6 +12,22 @@ Skill Manager includes two independent [Agent Skills](https://agentskills.io/spe
 | --- | --- | --- |
 | [Skill Scout](skills/skill-scout/SKILL.md) | Compares installed skills with public options. Reports risks, missing evidence and how much each option adds. | “Which of my skills would help me design a mobile checkout? Stay offline.” |
 | [Skill Index](skills/skill-index/SKILL.md) | Keeps a personal registry, checks for conflicts and handles approved downloads, installs and updates. | “Show me which skills overlap. Leave my files alone.” |
+
+## Install
+
+To install both skills for your user account, run this command in a terminal with Node.js and `npx` available. Review the [CLI privacy settings](https://www.skills.sh/privacy) first. The default CLI reports installs to skills.sh.
+
+```sh
+npx skills add Chatzidis/Skill-Manager --skill skill-index skill-scout -g
+```
+
+Check the destination before confirming, especially if you have customized either skill. Several agents share `~/.agents/skills/`. To target a specific agent, append its flag, such as `-a codex`. If the CLI offers to install `find-skills`, you can decline.
+
+Start a fresh session and ask **“Run Skill Manager first-time setup.”** [See what setup creates](#first-time-setup).
+
+**Privacy option.** On macOS or Linux, prefix the command with `DISABLE_TELEMETRY=1` to skip install reporting and automatic CLI security audits. Skill Manager requires this setting for [agent-managed installs](#telemetry-controls).
+
+For a specific release or just one skill, follow the [manual installation steps](#manual-installation).
 
 ## Example report
 
@@ -34,7 +52,7 @@ In a Codex test on 25 December 2026, the agent compared four saved public listin
 
 The agent stopped here. Choosing a source still requires a separate decision about downloading or installing it. [See how approvals work](#find-a-skill-by-name).
 
-## Install
+## Manual installation
 
 1. Review the intended revision. If using a ZIP, extract it first. Find the two named folders inside `skills/`.
 2. Check for existing copies. Copy the entire `skill-scout` or `skill-index` folder into **one** supported personal skills directory for your active profile. Keep the references beside SKILL.md. Do not copy the repository root or overwrite a customized version.
@@ -131,7 +149,7 @@ Index uses the active agent's inventory. The optional [Codex inventory helper](s
 
 Before downloading a skill, check what the proposed version and its dependencies send, to whom and when. Keep private details out of search queries and public scanners. During authorized installs and updates, Index directs the agent to disable optional analytics and crash uploads, preserve necessary services and verify the result before activation. If that cannot be verified, the agent should pause and explain why.
 
-For approved skills.sh CLI use, the [privacy policy](skills/skill-index/references/lifecycle.md#privacy-and-optional-telemetry) requires `DISABLE_TELEMETRY=1` on every invocation. This also disables the CLI’s automatic audit requests, so the agent checks public reports separately. [CLI documentation](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md#telemetry)
+When an agent uses the skills.sh CLI through Skill Manager, the [privacy policy](skills/skill-index/references/lifecycle.md#privacy-and-optional-telemetry) requires `DISABLE_TELEMETRY=1` on every invocation. This also disables the CLI’s automatic audit requests, so the agent checks public reports separately. [CLI documentation](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md#telemetry)
 
 These instructions apply to work managed through Skill Manager. They do not change your agent’s own analytics settings, monitor background traffic or control commands you run independently.
 
