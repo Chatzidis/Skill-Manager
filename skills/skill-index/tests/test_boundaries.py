@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 INDEX = runpy.run_path(str(SCRIPTS / "index.py"))
@@ -100,6 +101,27 @@ class Boundaries(unittest.TestCase):
         self.profile.chmod(0o777)
         with self.assertRaises((ValueError, OSError)):
             INDEX["read_registry"](self.registry)
+
+    def test_disappearance_after_open_is_not_first_setup(self):
+        self.registry.write_text("# Registry")
+        original = Path.lstat
+
+        def remove_before_verify(path):
+            if path == self.registry:
+                path.unlink()
+            return original(path)
+
+        with patch.object(Path, "lstat", remove_before_verify), self.assertRaises(ValueError):
+            INDEX["inventory_registry"](self.registry)
+
+    def test_changed_directory_identity_invalidates_snapshot(self):
+        digest = self.check().stdout.strip()
+        old = self.root / "backup"
+        self.skill.rename(old)
+        self.skill.mkdir(mode=0o700)
+        self.entry.write_bytes((old / "SKILL.md").read_bytes())
+        self.entry.chmod((old / "SKILL.md").stat().st_mode & 0o777)
+        self.assertEqual(self.check(expect=digest).returncode, 1)
 
     def test_active_markup_cannot_enter_registry_or_preview(self):
         for text in ("![badge](https://example.invalid/x)", "<img src=x>", "[click](file:///x)"):

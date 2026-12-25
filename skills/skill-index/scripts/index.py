@@ -40,7 +40,10 @@ def read_registry(path):
                 or meta.st_nlink != 1 or meta.st_mode & 0o022):
             raise ValueError("Check registry type, ownership and permissions")
         data = file.read(2_000_001)
-        current = path.lstat()
+        try:
+            current = path.lstat()
+        except FileNotFoundError as error:
+            raise ValueError("Registry disappeared during inventory") from error
         if (not os.path.samestat(meta, current) or current.st_ctime_ns != meta.st_ctime_ns
                 or path.resolve(strict=True) != path):
             raise ValueError("Registry changed during inventory")

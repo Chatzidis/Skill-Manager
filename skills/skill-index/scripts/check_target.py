@@ -36,7 +36,7 @@ def inspect_entry(parent, name, digest, depth=0):
     try:
         if identity(before) != identity(os.fstat(fd)):
             raise ValueError("Entry changed while opening")
-        digest.update(os.fsencode(name) + b"\0" + str(before.st_mode).encode() + b"\0")
+        digest.update(os.fsencode(name) + b"\0" + repr(identity(before)).encode() + b"\0")
         if is_dir:
             children = sorted(os.listdir(fd))
             if depth == 0 and ("SKILL.md" not in children or
@@ -47,7 +47,6 @@ def inspect_entry(parent, name, digest, depth=0):
                 inspect_entry(fd, child, digest, depth + 1)
             digest.update(b"\0")
         else:
-            digest.update(str(before.st_size).encode() + b"\0")
             while chunk := os.read(fd, 65536):
                 digest.update(chunk)
         if (identity(before) != identity(os.fstat(fd)) or
@@ -80,7 +79,9 @@ def check(root, name, state, expect):
         else:
             if name not in os.listdir(directory):
                 raise ValueError("Exact folder name missing")
-            digest = hashlib.sha256()
+            info = os.fstat(directory)
+            digest = hashlib.sha256(os.fsencode(root) + b"\0")
+            digest.update(repr((info.st_dev, info.st_ino)).encode() + b"\0")
             inspect_entry(directory, name, digest)
             result = digest.hexdigest()
         if root.resolve(strict=True) != root or not os.path.samestat(root.stat(), os.fstat(directory)):

@@ -10,7 +10,7 @@ python3 -IB "$INDEX_DIR/scripts/create_registry.py" --profile "$PROFILE_DIR" <<'
 REGISTRY_JSON
 ```
 
-Replace the entire example with real entries and resolve both variables to verified locations. Every row has exactly six fields. Use short single-line plain text. The allowed scopes are user, system, admin, plugin and project. Status is enabled, disabled, explicit-only or unknown. Unknown never grants permission. Do not invent missing metadata.
+Replace the entire example with real entries and resolve both variables to verified locations. Every row has exactly six fields. Use original, short single-line plain text without square or angle brackets, embeds, commands or raw descriptions. Each field must occur exactly once. Rephrase unsupported formatting without changing the meaning. The allowed scopes are user, system, admin, plugin and project. Status is enabled, disabled, explicit-only or unknown. Unknown never grants permission. Do not invent missing metadata.
 
 The writer fills the bundled template, groups the entries by category and publishes a complete private file using a non-overwriting link. It checks the saved contents against the reviewed entries and confirms the destination still points to the same file. It requires an existing owner-controlled directory. Never replace, merge or follow a link on first setup. If another process creates the destination concurrently, preserve it and report the conflict.
 
