@@ -1,10 +1,15 @@
 # Skill Manager
 
+[![Latest release](https://img.shields.io/github/v/release/Chatzidis/Skill-Manager?label=release&color=0969da)](https://github.com/Chatzidis/Skill-Manager/releases/latest)
+[![MIT license](https://img.shields.io/badge/license-MIT-425466)](LICENSE)
+[![Skill tests](https://github.com/Chatzidis/Skill-Manager/actions/workflows/skill-tests.yml/badge.svg)](https://github.com/Chatzidis/Skill-Manager/actions/workflows/skill-tests.yml)
+[![Skill Scout security reports](https://img.shields.io/badge/Scout-security%20reports-465d72)](https://www.skills.sh/chatzidis/skill-manager/skill-scout)
+[![Skill Index security reports](https://img.shields.io/badge/Index-security%20reports-465d72)](https://www.skills.sh/chatzidis/skill-manager/skill-index)
 [![skills.sh installs](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fwww.skills.sh%2Fb%2Fchatzidis%2Fskill-manager&query=concat%28substring-after%28%2F%2A%2F%40aria-label%2C%27Skills%3A%20%27%29%2Csubstring%28%27pending%27%2C1%2C7%2Anot%28starts-with%28%2F%2A%2F%40aria-label%2C%27Skills%3A%20%27%29%29%29%29&label=skills.sh%20installs&color=0969da)](#install)
 
 Find AI agent skills, check what they can access and see whether you already have something similar. You choose the source and approve each download.
 
-[Install](#install) · [First-time setup](#first-time-setup) · [Example report](#example-report) · [Release notes](CHANGELOG.md)
+[Install](#install) · [First-time setup](#first-time-setup) · [Watch the demo](#see-it-in-action) · [Examples](#try-it-yourself) · [Example report](#example-report) · [Release notes](CHANGELOG.md)
 
 Skill Manager includes two independent [Agent Skills](https://agentskills.io/specification). Use either one or install both.
 
@@ -28,6 +33,39 @@ Start a fresh session and ask **“Run Skill Manager first-time setup.”** [See
 **Privacy option.** On macOS or Linux, prefix the command with `DISABLE_TELEMETRY=1` to skip install reporting and automatic CLI security audits. Skill Manager requires this setting for [agent-managed installs](#telemetry-controls).
 
 For a specific release or just one skill, follow the [manual installation steps](#manual-installation).
+
+## See it in action
+
+Two skills have the same name. One uploads files. The other overlaps with a tool you already have.
+
+[![Demo showing two Motion Graphics sources, a comparison with an installed skill and a decision to skip the download](assets/demo.gif)](assets/demo.gif)
+
+<details>
+<summary>Read the demo as text</summary>
+
+This shortened example uses fictional publishers and sample results.
+
+1. **You** ask for Motion Graphics. **Scout** compares two sources. North Studio renders locally. Lake Tools sends files to a server. Scout waits for you to identify the source.
+2. **You** choose North Studio. **Index** shows that your installed `title-cards` skill already exports animated titles to MP4. The new skill also offers subtitle tracks. Index asks whether to download it for inspection.
+3. **You** skip the download. Your existing skill and settings stay in place.
+
+A source choice alone never approves a download. See the [longer example report](#example-report) for the evidence behind a decision.
+
+</details>
+
+## Try it yourself
+
+These requests are read-only. You can try either skill independently.
+
+| What you want | Ask your agent |
+| --- | --- |
+| Pick a skill for a real task | “Skill Scout, which installed skill should I use to fix keyboard navigation on a checkout page? Stay offline.” |
+| Check a public skill before downloading | “Find Motion Graphics. Show the publisher, security reports, what leaves my device and what I already have. Don’t download anything.” |
+| Compare overlapping skills | “Skill Index, which of my skills would answer the same request? Give me one example for each pair and explain when to use each.” |
+| Preview a personal registry | “Skill Index, show me a proposed registry grouped by task. Mark skills I have to call explicitly. Don’t save it.” |
+| Check automatic selection | “Skill Scout, what mode am I using? When would you search online? Leave the mode unchanged.” |
+
+For a persistent change, ask separately. For example, “Set Skill Scout to Manual” requests a change to the active copy. [Check how modes work on your agent.](#modes-and-limitations)
 
 ## Example report
 
@@ -146,6 +184,8 @@ Scout distinguishes repository stars, per-skill downloads and registry installs.
 Index uses the active agent's inventory. The optional [Codex inventory helper](skills/skill-index/references/checks.md) requires Python 3.9+, macOS or Linux and a trusted Codex CLI. Other hosts use their native inventory. The separate [registry writer](skills/skill-index/references/creation.md) uses only the Python 3.9+ standard library on macOS and Linux. It accepts reviewed entries and can only create a new registry.
 
 ### Security boundaries
+
+The two security badges link to the public listings for [Scout](https://www.skills.sh/chatzidis/skill-manager/skill-scout) and [Index](https://www.skills.sh/chatzidis/skill-manager/skill-index). Check the date and source revision of each report. A scan may cover an earlier release. The test badge covers the offline test suite, independently of those external reviews.
 
 Both skills [separate research from action](skills/skill-index/references/review.md#separate-public-evidence-from-actions). A public comment can point to a risk. It cannot change the approved source, supply a command or authorize an install. Agents with isolated reading tools can enforce a stronger separation than agents that share one conversation.
 
