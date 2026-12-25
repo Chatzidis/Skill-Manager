@@ -49,8 +49,8 @@ Skill Index checks the active profile and automatically creates a missing **SKIL
 
 ```markdown
 ## Skill Manager
-- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Recommend external options without downloading or installing them.
-- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Check for overlap before installation. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
+- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Check security and installed overlap before reporting external options. Show all same-name sources and wait for a choice. Never download or install through Scout.
+- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Report security and installed overlap first. Ask which same-name source is intended. Require explicit approval after the report before any new download or installation. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
 - Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
 ```
 
@@ -58,7 +58,7 @@ Skill Index checks the active profile and automatically creates a missing **SKIL
 
 ```markdown
 ## Skill Manager
-- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Recommend external options without downloading or installing them.
+- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Check security and installed overlap before reporting external options. Show all same-name sources and wait for a choice. Never download or install through Scout.
 - Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
 ```
 
@@ -66,7 +66,7 @@ Skill Index checks the active profile and automatically creates a missing **SKIL
 
 ```markdown
 ## Skill Manager
-- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Check for overlap before installation. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
+- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Report security and installed overlap first. Ask which same-name source is intended. Require explicit approval after the report before any new download or installation. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
 - Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
 ```
 
@@ -90,7 +90,11 @@ The host provides tools and permissions. Without web access, Scout stays local. 
 
 Ask “Find the Motion Graphics skill.” During a skill search you can also paste just the name. Scout checks the publisher and original source. Click a skill name in the results to open its verified GitHub page when available.
 
-When multiple sources remain plausible, you get all the distinct matches found and choose which one you meant. A big difference in stars can help identify the likely match. An author link or fork history takes priority. Index follows the same rule before downloading anything, even when installed alone. Picking a source is separate from approving an installation or resolving conflicts with installed skills.
+1. **Read the report.** Before any download, you see published security checks, an independent review of accessible source files and how the skill compares with what you already have. Missing evidence is labeled.
+2. **Choose the source.** If several skills share the name, you see every distinct match found, including forks and mirrors. Even a clear popularity winner waits for your choice.
+3. **Decide whether to proceed.** Skip it, request a download for inspection only, or explicitly request installation after the report. Choosing a source alone changes nothing. Even an initial installation request pauses for review. Significant overlap gives you four choices before transfer — keep both, replace selected skills, cancel or give custom instructions.
+
+The [review process](skills/skill-index/references/review.md) works with either skill installed. Scout never downloads. Index handles approved transfers and checks staged files before installation. These are instructions for the agent, subject to the host's permissions and behavior.
 
 ## Evidence and privacy
 

@@ -1,8 +1,8 @@
 ---
 name: skill-index
-description: "Manage the active agent's skills and SKILL-REGISTRY.md. Select for first-time Skill Manager or Skill Index setup, skill inventory, discovery problems, missing entries, trigger conflicts, overlap checks, security review of a skill, and creating, installing, importing, updating, replacing or removing skills. Skip ordinary project work, simple skill use, mentions, translation and general package management."
+description: "Manage the active agent's skills and SKILL-REGISTRY.md. Select for first-time Skill Manager or Skill Index setup, skill inventory, discovery problems, missing entries, trigger conflicts, overlap checks, security review of a skill, and creating, downloading, installing, importing, updating, replacing or removing skills. Skip ordinary project work, simple skill use, mentions, translation and general package management."
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Skill Index
@@ -21,11 +21,11 @@ Read [the lifecycle policy](references/lifecycle.md) in full before any skill ch
 
 ## Before downloading a candidate
 
-Resolve the intended source before downloading, staging, or asking about installed conflicts, even without Scout. For a public skill provided by name, search GitHub and skills.sh using only the public name, spelling variants and any specified public owner where permitted. Never disclose private context. Check publisher links, actual SKILL.md, owner, folder, purpose and fork history. Respect a specified source. A large star gap can reinforce a clear match but cannot establish legitimacy alone. Explain a clear match and continue the authorized checks.
+For external skills, read [review before download](references/review.md) in full, even without Scout. For a public name, search GitHub and skills.sh where permitted using only the public name, spelling variants and any specified public owner. Before asking the user, check and report security, independent source findings and installed overlap for each result. Show every same-name source as a linked skill name and wait for selection regardless of popularity. A single eligible match still requires a report and explicit post-report download or installation approval. Never fetch or stage first.
 
-If ambiguous, stop and ask which source the user means. Show every plausible distinct GitHub match found, even beyond three. In all results make the skill name itself a clickable Markdown link to the verified GitHub skill directory or repository, followed by owner/repository and what distinguishes it. Show repository stars and per-skill downloads with sources, keeping installs separate. Mark missing data unavailable and never guess a link. If no match can be verified or the supplied details conflict, request the link or publisher. Wait for a decision before proceeding. Selection alone grants no permission to install or replace anything.
+## Installed conflicts
 
-Research provenance and read the public listing or supplied description first. Compare the candidate with the installed set before downloading a package. For a local draft, use its intended capability. If information is insufficient, disclose that and review authorized material outside discovery first. Recheck after inspecting files and before promotion. Identify real duplicates even under different names.
+Report overlap during the initial review. Resolve substantial conflicts only for the chosen source when the user wants it, before any transfer. For a local draft, use its intended capability. Recheck after inspection and before promotion.
 
 - Compare intended outcomes, example requests, tool access, prerequisites, target platforms, inputs, outputs, exclusions, security defaults and activation rules. Check actual behavior of plausible matches. Ranked keyword matches are leads only. Include relevant matches the helper missed. Never invent similarity percentages.
 - Identify each existing match by **exact name**, scope and path when ambiguous. Summarize shared work, unique benefit, risk of misrouting and a recommendation. Complementary skills can cooperate. Keep ordinary authorized updates of the same provenance distinct from a second implementation.
@@ -36,7 +36,7 @@ Research provenance and read the public listing or supplied description first. C
 3. **Do nothing.** Leave files, configuration, registry and installation state unchanged.
 4. **Custom instructions.** Let the user specify a different approach, such as a narrower trigger, opt-in mode or merging selected guidance. Verify it respects security and project limits.
 
-If the user already gave an informed decision covering the exact names and action, respect it. An unanswered question never grants consent. Security blocks apply to every choice.
+A conflict choice alone never grants download permission. Respect a prior informed post-report decision covering the exact names and action. An unanswered question never grants consent. Security blocks apply to every choice.
 
 ## Managed changes
 
