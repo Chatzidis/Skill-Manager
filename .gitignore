@@ -5,3 +5,5 @@ __pycache__/
 .codex/
 .agents/
 SKILL-REGISTRY.md
+!/templates/SKILL-REGISTRY.md
+!/skills/skill-index/templates/SKILL-REGISTRY.md

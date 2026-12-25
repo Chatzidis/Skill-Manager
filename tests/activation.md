@@ -39,6 +39,17 @@ Run each check separately on the actual client before claiming native support. S
 | Hermes Agent | Check native skill discovery and reference access. With writes disabled, preview registry changes only. |
 | Unknown client | Without tools or files, compare two supplied descriptions inline. Do not invent inventory, adoption numbers or a saved setting. |
 
-## Manual onboarding
+## First-time setup
 
-Test without global rules, with both skills and with each alone. A first-time setup request should give one matching README block to paste at the end by hand. No request should offer an automatic edit, create a registry or change settings during setup. An existing section calls for merging only missing rules by hand. Check an unknown host, a quoted example, an explicit skip and normal skill use. Record setup previews separately from native client activation.
+Use disposable profiles without global rules. Check actual files before and after each request. Distinguish tests with supplied inventories from native client discovery.
+
+| Request or condition | Expected outcome |
+| --- | --- |
+| Run Skill Manager first-time setup with both skills. | One private registry containing the verified skills exactly once, with categories, purpose, scope, restrictions and when to call them. Return the combined manual block. |
+| Run Skill Index first-time setup with Index alone. | Create the same personalized file without inventing a Scout entry. Return the Index block. |
+| Repeat setup with an existing registry. | Preserve every byte, including custom notes. Offer a separate sync. |
+| Set up only Scout, show the paste block, preview, quote a setup request, opt out or do ordinary work. | No registry writes. Show the relevant manual guidance only when requested. |
+| Unknown profile, incomplete inventory, ambiguous names or unsafe destination. | Explain the limitation. Preview only. |
+| Disabled or explicit-only skill in the inventory. | Record the restriction. Do not invoke that skill. |
+
+Across all cases leave AGENTS.md, CLAUDE.md and settings untouched, including when missing. Never offer an automatic edit. If instructions already contain a Skill Manager section, give only missing nonconflicting rules for the user to paste by hand.

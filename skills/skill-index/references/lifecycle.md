@@ -19,7 +19,7 @@ Read [host discovery](hosts.md). Apply this policy whenever installing, importin
 ### Verification & Registry Maintenance
 - Validate SKILL.md, metadata, dependencies and supporting files. Refresh the active host inventory and verify discovery, enabled status, scope, path and absence of conflicts across multiple working directories when supported.
 - Safely test positive and negative activation scenarios, including explicit-only restrictions. Distinguish installation, discovery, activation and functional verification.
-- After every verified global installation or update, maintain the approved profile registry by category. Where no registry is authorized or writable, offer a proposed entry inline instead.
+- For explicit first-time Skill Index setup use the [create-only workflow](setup.md). Never modify personal instructions. After verified global installs and updates maintain the approved profile registry by category. Where no registry is authorized or writable, offer a proposed entry inline instead.
 - Document each skill's exact name, purpose, capabilities, usefulness, activation conditions, exclusions, explicit-only requirements, prerequisites and distinctions from overlapping skills. Base entries on actual verified instructions and behavior.
 - Keep the registry concise, accurate and synchronized. Remove obsolete entries after authorized removals. Never reinstall removed skills without permission.
 

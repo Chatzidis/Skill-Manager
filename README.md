@@ -27,9 +27,19 @@ Install either skill alone or both. Scout only recommends public candidates. Ind
 
 These are documented defaults, not a certification of each client. Some agents share directories. Avoid duplicates. Check profile overrides and use a dedicated copy if you need different modes per agent. A remote or cloud agent needs the files in its own supported environment.
 
-## First-time setup · copy and paste only
+## First-time setup
 
-**Choose one option.** Paste the relevant block yourself to give the agent ongoing guidance, or skip setup and invoke the installed skills directly. Neither skill edits your instructions or creates a registry during setup.
+With Skill Index installed, ask **“Run Skill Manager first-time setup.”** If you installed only Index, ask **“Run Skill Index first-time setup.”** Installing the folders alone does not run setup.
+
+Skill Index checks the active profile and automatically creates a missing **SKILL-REGISTRY.md** from the [template](templates/SKILL-REGISTRY.md). It groups verified skills by category and records what each does, when to call it, its scope and any activation restrictions. The [bundled copy](skills/skill-index/templates/SKILL-REGISTRY.md) lets Index work on its own.
+
+- Codex stores the private file in the active Codex home, normally `~/.codex/SKILL-REGISTRY.md`. Keep your personalized copy out of public repositories.
+- Setup preserves any existing registry. Ask for a separate sync to update it.
+- If the inventory is incomplete, the profile is uncertain or the client cannot safely create the file, Index shows a preview and explains the limitation. Skill Scout alone skips registry creation.
+
+## Optional manual instructions
+
+**You control AGENTS.md.** Setup never creates or edits instruction files. For ongoing guidance, paste one block yourself. You can also skip this step and invoke the installed skills directly.
 
 1. Open your active personal instructions file. Codex normally uses `~/.codex/AGENTS.md`. Claude Code normally uses `~/.claude/CLAUDE.md`. Check [profile locations](skills/skill-index/references/hosts.md) if you use another agent or a custom profile. Without a verified file, paste the text in a conversation for that session only.
 2. Copy one block below and paste it at the **end**. If a Skill Manager section already exists, merge only missing rules under that heading. Keep any existing preferences and omit conflicting rules.
@@ -60,11 +70,11 @@ These are documented defaults, not a certification of each client. Some agents s
 - Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
 ```
 
-### Skip setup or get the instructions in chat
+### Preview without saving
 
-Use `$skill-scout` or `$skill-index` in Codex, `/skill-scout` or `/skill-index` in Claude Code or Grok Build CLI, or another agent's native picker. To see the same instructions in chat, ask an installed skill to “Show manual first-time setup for both skills” or name the single skill you installed.
+Use `$skill-scout` or `$skill-index` in Codex, `/skill-scout` or `/skill-index` in Claude Code or Grok Build CLI, or another agent's native picker. To see the instructions in chat, ask “Show only the manual copy block for both skills. Make no changes.” If you installed just one skill, name it in your request.
 
-An optional registry is separate. To preview it, ask Skill Index to “Show my proposed local registry without changing any files.” Request creation separately if desired. See [Skill Index setup](skills/skill-index/references/setup.md) and [Skill Scout setup](skills/skill-scout/references/setup.md).
+To preview the personalized registry, ask Skill Index to “Show my proposed local registry without changing any files.” See [Skill Index setup](skills/skill-index/references/setup.md) and [Skill Scout setup](skills/skill-scout/references/setup.md).
 
 ## Modes and limitations
 
@@ -80,7 +90,7 @@ The host provides tools and permissions. Without web access, Scout stays local. 
 
 Scout distinguishes repository stars, per-skill downloads and registry installs. It labels missing data, cites sources where available and reports published security findings separately from its own inspection. Its [importance rating](skills/skill-scout/references/evidence.md) estimates task value and never certifies safety. Public searches use generic terms. Say “local only” to keep a comparison offline.
 
-Index uses the active agent's inventory. The optional [Codex inventory helper](skills/skill-index/references/checks.md) requires Python 3.9+, macOS or Linux and a trusted Codex CLI. Other hosts skip that helper.
+Index uses the active agent's inventory. The optional [Codex inventory helper](skills/skill-index/references/checks.md) requires Python 3.9+, macOS or Linux and a trusted Codex CLI. Other hosts use their native inventory. The separate [registry writer](skills/skill-index/references/creation.md) uses only the Python 3.9+ standard library on macOS and Linux. It accepts reviewed entries and can only create a new registry.
 
 ## Verification and removal
 
@@ -88,6 +98,7 @@ Run these offline checks from the repository root on macOS or Linux.
 
 ```sh
 python3 -IB skills/skill-index/tests/test_index.py
+python3 -IB skills/skill-index/tests/test_registry.py
 python3 -IB tests/test_portable.py
 ```
 

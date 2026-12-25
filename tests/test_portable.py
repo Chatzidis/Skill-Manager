@@ -11,6 +11,12 @@ spec.loader.exec_module(idx)
 
 
 class Portability(unittest.TestCase):
+    def test_public_and_standalone_templates_match(self):
+        root = Path(__file__).resolve().parents[1]
+        template = Path("templates/SKILL-REGISTRY.md")
+        self.assertEqual((root / template).read_bytes(),
+                         (root / "skills/skill-index" / template).read_bytes())
+
     def test_inventory_before_first_registry(self):
         with tempfile.TemporaryDirectory() as d:
             registry = Path(d).resolve() / "SKILL-REGISTRY.md"

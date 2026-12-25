@@ -2,7 +2,7 @@
 
 Use the host's available skill list, discovery tools or skill picker first. Confirm the trusted profile and any overrides. Never load a different agent's inventory just because a path exists. Use supplied metadata only if the host offers no inventory. Label missing information, including disabled state and activation, as unknown.
 
-The paths below are defaults. The registry is an optional Skill Manager catalogue, separate from native agent configuration. Preserve an existing approved location. During setup show guidance only. Registry creation requires separate authorization. Do not mix agents, profiles or projects.
+The paths below are defaults. The registry is an optional Skill Manager catalogue, separate from native agent configuration. Preserve an existing approved location. An explicit setup request that includes Skill Index authorizes creation of a missing registry in the trusted active profile. Keep the existing location when one exists. If unsure, give an inline preview. Instructions always remain manual. Do not mix agents, profiles or projects.
 
 | Active host | Personal skills | Proposed registry | Manual paste destination |
 | --- | --- | --- | --- |
