@@ -4,8 +4,6 @@ Find AI agent skills, check what they can access and see whether you already hav
 
 [Install](#install) · [First-time setup](#first-time-setup) · [Example report](#example-report) · [Release notes](CHANGELOG.md)
 
-![A search for Frontend Design found four public sources and one installed match. The agent paused for a choice without downloading anything.](assets/skill-search.svg)
-
 Skill Manager includes two independent [Agent Skills](https://agentskills.io/specification). Use either one or install both.
 
 | Skill | What it does | Try asking |
