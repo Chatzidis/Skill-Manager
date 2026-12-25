@@ -13,10 +13,12 @@ Find AI agent skills, check what they can access and see whether you already hav
 
 Skill Manager includes two independent [Agent Skills](https://agentskills.io/specification). Use either one or install both.
 
-| Skill | What it does | Try asking |
-| --- | --- | --- |
-| [Skill Scout](skills/skill-scout/SKILL.md) | Compares installed skills with public options. Reports risks, missing evidence and how much each option adds. | “Which of my skills would help me design a mobile checkout? Stay offline.” |
-| [Skill Index](skills/skill-index/SKILL.md) | Keeps a personal registry, checks for conflicts and handles approved downloads, installs and updates. | “Show me which skills overlap. Leave my files alone.” |
+**Just ask your agent as you normally would. Skill Manager handles the rest.**
+
+| Skill | What it does | You ask | Behind the scenes |
+| --- | --- | --- | --- |
+| [Skill Scout](skills/skill-scout/SKILL.md) | Finds the right skills for your task. | “Build me a landing page for my SaaS.” | Evaluates your installed skills and searches for better alternatives when beneficial. |
+| [Skill Index](skills/skill-index/SKILL.md) | Manages and protects your skill collection. | “Install the Reverse Engineer Anything skill.” | Verifies the source, checks security and privacy, detects duplicates and asks for approval before downloading. |
 
 ## Install
 
