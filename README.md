@@ -1,13 +1,40 @@
 # Skill Manager
 
-Discover, compare and manage AI agent skills. Check sources, detect overlap and keep a personal skill registry with two independent [Agent Skills](https://agentskills.io/specification).
+Find AI agent skills, check what they can access and see whether you already have something similar. You choose the source and approve each download.
+
+[Install](#install) · [First-time setup](#first-time-setup) · [Example report](#example-report) · [Release notes](CHANGELOG.md)
+
+![A search for Frontend Design found four public sources and one installed match. The agent paused for a choice without downloading anything.](assets/skill-search.svg)
+
+Skill Manager includes two independent [Agent Skills](https://agentskills.io/specification). Use either one or install both.
 
 | Skill | What it does | Try asking |
 | --- | --- | --- |
-| [Skill Scout](skills/skill-scout/SKILL.md) | Compares relevant local skills and public alternatives before a task. Reports evidence, risks and usefulness. | “Which installed skills would help me design a mobile checkout? Stay offline.” |
-| [Skill Index](skills/skill-index/SKILL.md) | Inventories skills, checks conflicts and manages authorized changes and registry updates. | “Would this proposed skill duplicate anything I have? Give me the options before changing anything.” |
+| [Skill Scout](skills/skill-scout/SKILL.md) | Compares installed skills with public options. Reports risks, missing evidence and how much each option adds. | “Which of my skills would help me design a mobile checkout? Stay offline.” |
+| [Skill Index](skills/skill-index/SKILL.md) | Keeps a personal registry, checks for conflicts and handles approved downloads, installs and updates. | “Show me which skills overlap. Leave my files alone.” |
 
-Install either skill alone or both. Scout only recommends public candidates. Index reviews an installation separately and asks about substantial overlap. No background service or permanent instruction changes are required for explicit use.
+## Example report
+
+> Find the Frontend Design skill for improving my dashboard.
+
+In a Codex test on 25 December 2026, the agent compared four saved public listings with a profile that already had `frontend-design` enabled. Here’s an excerpt. The figures come from that snapshot.
+
+> I found four public skills with the same name.
+
+| Skill | Repo stars | Skill installs | Added value |
+|---|---:|---:|---:|
+| 1. [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) · anthropics/skills | [211.8K](https://github.com/anthropics/skills) | [1.3M](https://www.skills.sh/anthropics/skills/frontend-design) | 2/10 |
+| 2. [Frontend Design](https://github.com/anthropics/claude-code) · anthropics/claude-code | [160.3K](https://github.com/anthropics/claude-code) | [63.9K](https://www.skills.sh/anthropics/claude-code/frontend-design) | 2/10 |
+| 3. [Frontend Design](https://github.com/vudovn/ag-kit/blob/main/.agents/skills/frontend-design/SKILL.md) · vudovn/ag-kit | [8.3K](https://github.com/vudovn/ag-kit) | [513](https://www.skills.sh/vudovn/ag-kit/frontend-design) | 4/10 |
+| 4. [Frontend Design](https://github.com/aladicf/better-web-ui/blob/main/skills/frontend-design/SKILL.md) · aladicf/better-web-ui | [79](https://github.com/aladicf/better-web-ui) | [888](https://www.skills.sh/aladicf/better-web-ui/frontend-design) | 5/10 |
+
+**Why the most popular result scored 2/10.** The installed skill already covered much of Anthropic’s design guidance. The score estimates how much each option would add to this dashboard. It says nothing about safety.
+
+**Limits of the review.** All four listings showed passes from Gen, Socket and Snyk. The agent could only inspect parts of the source. It couldn’t verify the Claude Code file or audit AG Kit’s Python scripts. Per-skill download counts were unavailable.
+
+> **Which one did you mean?**
+
+The agent stopped here. Choosing a source still requires a separate decision about downloading or installing it. [See how approvals work](#find-a-skill-by-name).
 
 ## Install
 

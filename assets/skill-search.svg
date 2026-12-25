@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="218" viewBox="0 0 1000 218" role="img" aria-labelledby="title desc">
+  <title id="title">A Frontend Design search</title>
+  <desc id="desc">The agent found four public sources and a local match. It asked which source to use and downloaded nothing.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#acc6dc" opacity=".14"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="218" rx="14" fill="#0f2235"/>
+  <rect width="1000" height="218" rx="14" fill="url(#grid)"/>
+  <g fill="none" stroke="#76dacc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M197 67H292C336 67 336 28 380 28H425C461 28 461 67 497 67M292 67C336 67 336 54 380 54H425C461 54 461 67 497 67M292 67C336 67 336 80 380 80H425C461 80 461 67 497 67M292 67C336 67 336 106 380 106H425C461 106 461 67 497 67" opacity=".68"/>
+    <path d="M561 67H791M780 57L791 67 780 77"/>
+    <g fill="#0f2235">
+      <circle cx="400" cy="28" r="6"/><circle cx="400" cy="54" r="6"/>
+      <circle cx="400" cy="80" r="6"/><circle cx="400" cy="106" r="6"/>
+    </g>
+    <g fill="#18374a">
+      <circle cx="165" cy="67" r="32"/><circle cx="529" cy="67" r="32"/>
+    </g>
+    <circle cx="162" cy="64" r="11"/><path d="M170 72L179 81"/>
+    <path d="M529 50L543 56V64Q543 77 529 84Q515 77 515 64V56Z M522 66L527 71 536 61"/>
+    <circle cx="835" cy="67" r="32" fill="#342f2c" stroke="#ffca7b"/>
+    <path d="M829 56V78M841 56V78" stroke="#ffca7b" stroke-width="5"/>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <g fill="#f3f8ff" font-size="28" font-weight="600">
+      <text x="165" y="146">Frontend Design</text>
+      <text x="529" y="146">4 public sources</text>
+      <text x="835" y="146">Which one?</text>
+    </g>
+    <g fill="#bfd3e6" font-size="22">
+      <text x="165" y="181">1 search</text>
+      <text x="529" y="181">1 installed match</text>
+      <text x="835" y="181" fill="#ffda9d">0 downloads</text>
+    </g>
+  </g>
+</svg>
