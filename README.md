@@ -49,8 +49,8 @@ Skill Index checks the active profile and automatically creates a missing **SKIL
 
 ```markdown
 ## Skill Manager
-- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Check security and installed overlap before reporting external options. Show all same-name sources and wait for a choice. Never download or install through Scout.
-- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Report security and installed overlap first. Ask which same-name source is intended. Require explicit approval after the report before any new download or installation. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
+- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Check security, privacy and installed overlap before reporting external options. Show all same-name sources and wait for a choice. Never download or install through Scout.
+- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Report security and installed overlap first. Ask which same-name source is intended. Require explicit approval after the report before any new download or installation. Disable optional telemetry and verify opt-outs during authorized installs and updates. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
 - Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
 ```
 
@@ -58,7 +58,7 @@ Skill Index checks the active profile and automatically creates a missing **SKIL
 
 ```markdown
 ## Skill Manager
-- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Check security and installed overlap before reporting external options. Show all same-name sources and wait for a choice. Never download or install through Scout.
+- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Check security, privacy and installed overlap before reporting external options. Show all same-name sources and wait for a choice. Never download or install through Scout.
 - Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
 ```
 
@@ -66,7 +66,7 @@ Skill Index checks the active profile and automatically creates a missing **SKIL
 
 ```markdown
 ## Skill Manager
-- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Report security and installed overlap first. Ask which same-name source is intended. Require explicit approval after the report before any new download or installation. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
+- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Report security and installed overlap first. Ask which same-name source is intended. Require explicit approval after the report before any new download or installation. Disable optional telemetry and verify opt-outs during authorized installs and updates. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
 - Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
 ```
 
@@ -101,6 +101,14 @@ The [review process](skills/skill-index/references/review.md) works with either 
 Scout distinguishes repository stars, per-skill downloads and registry installs. It labels missing data, cites sources where available and reports published security findings separately from its own inspection. Its [importance rating](skills/skill-scout/references/evidence.md) estimates task value and never certifies safety. Public searches use generic terms or the public skill name you ask to find. Say “local only” to keep a comparison offline.
 
 Index uses the active agent's inventory. The optional [Codex inventory helper](skills/skill-index/references/checks.md) requires Python 3.9+, macOS or Linux and a trusted Codex CLI. Other hosts use their native inventory. The separate [registry writer](skills/skill-index/references/creation.md) uses only the Python 3.9+ standard library on macOS and Linux. It accepts reviewed entries and can only create a new registry.
+
+### Telemetry controls
+
+Before downloading a skill, check what the proposed version and its dependencies send, to whom and when. Keep private details out of search queries and public scanners. During authorized installs and updates, Index directs the agent to disable optional analytics and crash uploads, preserve necessary services and verify the result before activation. If that cannot be verified, the agent should pause and explain why.
+
+For approved skills.sh CLI use, the [privacy policy](skills/skill-index/references/lifecycle.md#privacy-and-optional-telemetry) requires `DISABLE_TELEMETRY=1` on every invocation. This also disables the CLI’s automatic audit requests, so the agent checks public reports separately. [CLI documentation](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md#telemetry)
+
+These instructions apply to work managed through Skill Manager. They do not change your agent’s own analytics settings, monitor background traffic or control commands you run independently.
 
 ## Verification and removal
 

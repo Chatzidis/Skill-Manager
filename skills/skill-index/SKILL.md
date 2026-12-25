@@ -11,7 +11,7 @@ Manage the active agent's skill collection. Identify the actual host, available 
 
 For a direct request to set up Skill Manager, Skill Index or both skills, follow [first-time setup](references/setup.md). Automatically create a missing personalized registry from a verified inventory. This request authorizes that one new file. Keep existing registries intact. Previews and requests for paste text alone are read-only. Never create, edit or offer to edit AGENTS.md or other instruction files. Skill Scout is optional and handles task-specific recommendations.
 
-Read [the lifecycle policy](references/lifecycle.md) in full before any skill change, installation preflight, security decision or registry write. Follow the user's global and applicable project instructions. For an inventory question, use the relevant steps below. Keep normal project work independent of this skill. Do not call yourself recursively.
+Read [the lifecycle policy](references/lifecycle.md) in full before any skill change, installation preflight, security decision or registry write. Apply its privacy and telemetry checks to every install or update, including helpers and noninteractive installer runs. Follow the user's global and applicable project instructions. For an inventory question, use the relevant steps below. Keep normal project work independent of this skill. Do not call yourself recursively.
 
 ## Inventory and discovery
 

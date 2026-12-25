@@ -22,8 +22,8 @@ Return one matching block below verbatim for the user to paste **once at the end
 
 ```markdown
 ## Skill Manager
-- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Check security and installed overlap before reporting external options. Show all same-name sources and wait for a choice. Never download or install through Scout.
-- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Report security and installed overlap first. Ask which same-name source is intended. Require explicit approval after the report before any new download or installation. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
+- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Check security, privacy and installed overlap before reporting external options. Show all same-name sources and wait for a choice. Never download or install through Scout.
+- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Report security and installed overlap first. Ask which same-name source is intended. Require explicit approval after the report before any new download or installation. Disable optional telemetry and verify opt-outs during authorized installs and updates. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
 - Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
 ```
 
@@ -31,6 +31,6 @@ Return one matching block below verbatim for the user to paste **once at the end
 
 ```markdown
 ## Skill Manager
-- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Report security and installed overlap first. Ask which same-name source is intended. Require explicit approval after the report before any new download or installation. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
+- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Report security and installed overlap first. Ask which same-name source is intended. Require explicit approval after the report before any new download or installation. Disable optional telemetry and verify opt-outs during authorized installs and updates. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
 - Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
 ```
