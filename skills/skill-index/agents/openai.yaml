@@ -1,0 +1,5 @@
+interface:
+  display_name: "Skill Index"
+  short_description: "Manage agent skills, conflicts and registry updates"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,96 @@
+# Skill Manager
+
+Discover, compare and manage AI agent skills. Check sources, detect overlap and keep a personal skill registry with two independent [Agent Skills](https://agentskills.io/specification).
+
+| Skill | What it does | Try asking |
+| --- | --- | --- |
+| [Skill Scout](skills/skill-scout/SKILL.md) | Compares relevant local skills and public alternatives before a task. Reports evidence, risks and usefulness. | “Which installed skills would help me design a mobile checkout? Stay offline.” |
+| [Skill Index](skills/skill-index/SKILL.md) | Inventories skills, checks conflicts and manages authorized changes and registry updates. | “Would this proposed skill duplicate anything I have? Give me the options before changing anything.” |
+
+Install either skill alone or both. Scout only recommends public candidates. Index reviews an installation separately and asks about substantial overlap. No background service or permanent instruction changes are required for explicit use.
+
+## Install
+
+1. Review the intended revision. If using a ZIP, extract it first. Find the two named folders inside `skills/`.
+2. Check for existing copies. Copy the entire `skill-scout` or `skill-index` folder into **one** supported personal skills directory for your active profile. Keep the references beside SKILL.md. Do not copy the repository root or overwrite a customized version.
+3. Start a fresh session. Confirm the names appear in your client's skill list and try an explicit request. A ZIP sitting in Downloads does not register any skills.
+
+| Agent | Personal skills directory | Documentation |
+| --- | --- | --- |
+| Codex | `~/.agents/skills/` | [OpenAI](https://learn.chatgpt.com/docs/build-skills) |
+| Claude Code | `~/.claude/skills/` | [Anthropic](https://code.claude.com/docs/en/skills) |
+| Grok Build CLI | `~/.grok/skills/` | [xAI](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md) |
+| Hermes Agent | `~/.hermes/skills/` | [Hermes](https://hermesagent.com/docs/user-guide/features/skills) |
+| Gemini CLI | `~/.gemini/skills/` | [Gemini CLI](https://geminicli.com/docs/cli/skills/) |
+| GitHub Copilot with skill support | `~/.copilot/skills/` | [GitHub](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) |
+| OpenCode | `~/.agents/skills/` | [OpenCode](https://opencode.ai/docs/skills/) |
+
+These are documented defaults, not a certification of each client. Some agents share directories. Avoid duplicates. Check profile overrides and use a dedicated copy if you need different modes per agent. A remote or cloud agent needs the files in its own supported environment.
+
+## First-time setup · copy and paste only
+
+**Choose one option.** Paste the relevant block yourself to give the agent ongoing guidance, or skip setup and invoke the installed skills directly. Neither skill edits your instructions or creates a registry during setup.
+
+1. Open your active personal instructions file. Codex normally uses `~/.codex/AGENTS.md`. Claude Code normally uses `~/.claude/CLAUDE.md`. Check [profile locations](skills/skill-index/references/hosts.md) if you use another agent or a custom profile. Without a verified file, paste the text in a conversation for that session only.
+2. Copy one block below and paste it at the **end**. If a Skill Manager section already exists, merge only missing rules under that heading. Keep any existing preferences and omit conflicting rules.
+3. Save the file yourself and start a fresh session. Ask for a local comparison or an inventory preview. Automatic selection depends on the client and model.
+
+### Both skills
+
+```markdown
+## Skill Manager
+- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Recommend external options without downloading or installing them.
+- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Check for overlap before installation. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
+- Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
+```
+
+### Skill Scout only
+
+```markdown
+## Skill Manager
+- Use `skill-scout` to compare relevant skills before work, following its mode. In Manual mode, wait for an explicit call. Recommend external options without downloading or installing them.
+- Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
+```
+
+### Skill Index only
+
+```markdown
+## Skill Manager
+- Use `skill-index` for inventory, security reviews, conflicts and authorized skill changes. Check for overlap before installation. Maintain an approved registry after verified changes. Never remove or replace a skill without permission.
+- Respect existing project rules, explicit-only skills and permissions. Never edit my instruction files as part of Skill Manager setup.
+```
+
+### Skip setup or get the instructions in chat
+
+Use `$skill-scout` or `$skill-index` in Codex, `/skill-scout` or `/skill-index` in Claude Code or Grok Build CLI, or another agent's native picker. To see the same instructions in chat, ask an installed skill to “Show manual first-time setup for both skills” or name the single skill you installed.
+
+An optional registry is separate. To preview it, ask Skill Index to “Show my proposed local registry without changing any files.” Request creation separately if desired. See [Skill Index setup](skills/skill-index/references/setup.md) and [Skill Scout setup](skills/skill-scout/references/setup.md).
+
+## Modes and limitations
+
+- **Smart Automatic** checks local options first. Scout searches publicly for an explicit comparison or a material gap.
+- **Automatic** requests a public comparison on every meaningful task where permitted.
+- **Manual** reserves Scout for direct calls. For example, ask “Set Skill Scout to manual.”
+
+Automatic selection depends on the agent. A Markdown file cannot force a client to invoke a skill. [Mode controls](skills/skill-scout/references/modes.md) explain the native switches and instruction-only fallback.
+
+The host provides tools and permissions. Without web access, Scout stays local. Without writable files, Index can preview changes inline. In a plain chat, supply the relevant instructions, references and candidate descriptions as context. This allows manual comparison only. The model cannot discover local skills or save a registry by itself.
+
+## Evidence and privacy
+
+Scout distinguishes repository stars, per-skill downloads and registry installs. It labels missing data, cites sources where available and reports published security findings separately from its own inspection. Its [importance rating](skills/skill-scout/references/evidence.md) estimates task value and never certifies safety. Public searches use generic terms. Say “local only” to keep a comparison offline.
+
+Index uses the active agent's inventory. The optional [Codex inventory helper](skills/skill-index/references/checks.md) requires Python 3.9+, macOS or Linux and a trusted Codex CLI. Other hosts skip that helper.
+
+## Verification and removal
+
+Run these offline checks from the repository root on macOS or Linux.
+
+```sh
+python3 -IB skills/skill-index/tests/test_index.py
+python3 -IB tests/test_portable.py
+```
+
+See [behavioral checks](tests/activation.md) for host-specific validation. To uninstall, back up customizations and remove only the intended skill folder, optional rule and matching registry entry. Check whether another client shares the same folder first.
+
+[MIT license](LICENSE)

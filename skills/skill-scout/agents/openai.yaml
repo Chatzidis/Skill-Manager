@@ -1,0 +1,6 @@
+# mode: smart
+interface:
+  display_name: "Skill Scout"
+  short_description: "Compare local skills and public alternatives before a task"
+policy:
+  allow_implicit_invocation: true
