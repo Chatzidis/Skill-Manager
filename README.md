@@ -73,20 +73,22 @@ For a persistent change, ask separately. For example, “Set Skill Scout to Manu
 
 > Find the Frontend Design skill for improving my dashboard.
 
-In a Codex test on 25 December 2026, the agent compared four saved public listings with a profile that already had `frontend-design` enabled. Here’s an excerpt. The figures come from that snapshot.
+In a Codex test on 25 December 2026, the agent compared four saved public listings with a profile that already had `frontend-design` enabled. The stars, installs and added-value scores come from that snapshot. The security column adds a follow-up source review. Per-skill download counts were unavailable.
 
 > I found four public skills with the same name.
 
-| Skill | Repo stars | Skill installs | Added value |
-|---|---:|---:|---:|
-| 1. [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) · anthropics/skills | [211.8K](https://github.com/anthropics/skills) | [1.3M](https://www.skills.sh/anthropics/skills/frontend-design) | 2/10 |
-| 2. [Frontend Design](https://github.com/anthropics/claude-code) · anthropics/claude-code | [160.3K](https://github.com/anthropics/claude-code) | [63.9K](https://www.skills.sh/anthropics/claude-code/frontend-design) | 2/10 |
-| 3. [Frontend Design](https://github.com/vudovn/ag-kit/blob/main/.agents/skills/frontend-design/SKILL.md) · vudovn/ag-kit | [8.3K](https://github.com/vudovn/ag-kit) | [513](https://www.skills.sh/vudovn/ag-kit/frontend-design) | 4/10 |
-| 4. [Frontend Design](https://github.com/aladicf/better-web-ui/blob/main/skills/frontend-design/SKILL.md) · aladicf/better-web-ui | [79](https://github.com/aladicf/better-web-ui) | [888](https://www.skills.sh/aladicf/better-web-ui/frontend-design) | 5/10 |
+| Skill | Repo stars | Skill installs | Added value | Security check |
+|---|---:|---:|---:|---|
+| 1. [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) · anthropics/skills | [211.8K](https://github.com/anthropics/skills) | [1.3M](https://www.skills.sh/anthropics/skills/frontend-design) | 2/10 | 3/3 passed. Design guidance only. |
+| 2. [Frontend Design](https://github.com/anthropics/claude-code) · anthropics/claude-code | [160.3K](https://github.com/anthropics/claude-code) | [63.9K](https://www.skills.sh/anthropics/claude-code/frontend-design) | 2/10 | 3/3 passed. The [official plugin](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md) gives design guidance only. |
+| 3. [Frontend Design](https://github.com/vudovn/ag-kit/blob/main/.agents/skills/frontend-design/SKILL.md) · vudovn/ag-kit | [8.3K](https://github.com/vudovn/ag-kit) | [513](https://www.skills.sh/vudovn/ag-kit/frontend-design) | 4/10 | 3/3 passed. Python [UX](https://github.com/vudovn/ag-kit/blob/main/.agents/skills/frontend-design/scripts/ux_audit.py) and [accessibility](https://github.com/vudovn/ag-kit/blob/main/.agents/skills/frontend-design/scripts/accessibility_checker.py) checks read project files. Review suggested installs. |
+| 4. [Frontend Design](https://github.com/aladicf/better-web-ui/blob/main/skills/frontend-design/SKILL.md) · aladicf/better-web-ui | [79](https://github.com/aladicf/better-web-ui) | [888](https://www.skills.sh/aladicf/better-web-ui/frontend-design) | 5/10 | 3/3 passed. [Setup](https://github.com/aladicf/better-web-ui/blob/main/skills/setup/SKILL.md) can write `.better-web-ui.md` in the project. |
 
 **Why the most popular result scored 2/10.** The installed skill already covered much of Anthropic’s design guidance. The score estimates how much each option would add to this dashboard. It says nothing about safety.
 
-**Limits of the review.** All four listings showed passes from Gen, Socket and Snyk. The agent could only inspect parts of the source. It couldn’t verify the Claude Code file or audit AG Kit’s Python scripts. Per-skill download counts were unavailable.
+**How to read the security check.** “3/3 passed” means the linked skills.sh listing showed passes from Gen Agent Trust Hub, Socket and Snyk. The scans may cover different revisions. The follow-up review checked public instructions and scripts without installing or running the skills.
+
+[Claude Code’s marketplace](https://github.com/anthropics/claude-code/blob/main/.claude-plugin/marketplace.json) points to a separate plugin repository. [Gen’s AG Kit report](https://www.skills.sh/vudovn/ag-kit/frontend-design/security/agent-trust-hub) flagged external downloads and possible indirect prompt injection. Treat text from scanned projects as untrusted.
 
 > **Which one did you mean?**
 
