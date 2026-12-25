@@ -38,7 +38,7 @@ For a specific release or just one skill, follow the [manual installation steps]
 
 Two skills have the same name. One uploads files. The other overlaps with a tool you already have.
 
-[![Demo showing two Motion Graphics sources, a comparison with an installed skill and a decision to skip the download](assets/demo.gif)](assets/demo.gif)
+[![Demo showing two Motion Graphics sources, a comparison with an installed skill and a decision to skip the download](assets/demo-loop.gif)](assets/demo-loop.gif)
 
 <details>
 <summary>Read the demo as text</summary>

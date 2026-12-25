@@ -37,7 +37,11 @@ jobs:
           review = 'references/review.md'
           if (index / review).read_bytes() != (scout / review).read_bytes():
               raise SystemExit('The two skills disagree on public review policy')
-          gif = Path('assets/demo.gif').read_bytes()
+          gif = Path('assets/demo-loop.gif').read_bytes()
           if not gif.startswith(b'GIF89a') or len(gif) > 2500000:
               raise SystemExit('Check the demo format and file size')
+          loop = b'\x21\xff\x0bNETSCAPE2.0\x03\x01\x00\x00\x00'
+          end = gif.rfind(b'\x21\xf9\x04')
+          if loop not in gif or end < 0 or int.from_bytes(gif[end+4:end+6], 'little') != 200:
+              raise SystemExit('The demo must repeat forever with a two-second final frame')
           PY
